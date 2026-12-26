@@ -1,0 +1,13 @@
+---
+import { getStudies, rootFor, type Locale } from '../lib/studies';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const studies = await getStudies(locale);
+const root = rootFor(locale);
+---
+<div class="work-grid">
+  {studies.map(({data}) => <article class="work-card"><a href={`${root}/work/${data.projectSlug}/`}>
+    <div class={`art art-${data.order}`} aria-hidden="true"><span></span><i></i><b></b></div>
+    <div class="work-meta"><h3>{data.title}</h3><span>{String(data.order).padStart(2, '0')}</span></div><p>{data.category}</p>
+  </a></article>)}
+</div>

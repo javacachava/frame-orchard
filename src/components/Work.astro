@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkGrid from './WorkGrid.astro';
+import type { Locale } from '../lib/studies';
+interface Props { locale: Locale }
+const { locale } = Astro.props; const en = locale === 'en';
+---
+<Base locale={locale} path="/work/" title={en ? 'Work' : 'Trabajo'} description={en ? 'Six conceptual visual studies, not client commissions.' : 'Seis estudios visuales conceptuales, no encargos de clientes.'}>
+  <section class="page-top"><span class="eyebrow">{en ? 'CONCEPT ARCHIVE / 06' : 'ARCHIVO CONCEPTUAL / 06'}</span><h1>{en ? 'Six ways to' : 'Seis formas de'}<br /><em>{en ? 'explore.' : 'explorar.'}</em></h1><p>{en ? 'Visual studies created for this demonstration. They do not represent real clients or commissions.' : 'Estudios visuales creados para esta demostración. No corresponden a clientes ni encargos reales.'}</p></section>
+  <section class="section"><WorkGrid locale={locale} /></section>
+</Base>

@@ -1,0 +1,12 @@
+---
+import { rootFor, type Locale } from '../lib/studies';
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
+const en = locale === 'en';
+const root = rootFor(locale);
+const opposite = locale === 'en' ? path : `/en${path}`;
+---
+<a href={`${root}/work/`}>{en ? 'Work' : 'Trabajo'}</a>
+<a href={`${root}/studio/`}>{en ? 'Studio' : 'Estudio'}</a>
+<a href={`${root}/contact/`}>{en ? 'Contact' : 'Contacto'}</a>
+<a class="language-switch" href={opposite} lang={en ? 'es' : 'en'} aria-label={en ? 'ES: Leer en español' : 'EN: Read in English'}>{en ? 'ES' : 'EN'}</a>

@@ -1,0 +1,66 @@
+{
+  "name": "frame-orchard-concept",
+  "version": "0.1.0",
+  "description": "Prototipo de sitio web de un estudio creativo conceptual, en español e inglés, con contenido validado, galería y escena 3D opcional, con diseño de producción: imágenes optimizadas, SEO multilingüe y formulario real con verificación antiabuso.",
+  "homepage": "https://oliverascencio.com/demos/frame-orchard/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/javacachava/frame-orchard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/javacachava/frame-orchard/issues"
+  },
+  "author": "Oliver Ascencio",
+  "license": "UNLICENSED",
+  "keywords": [
+    "astro",
+    "static-site",
+    "content-collections",
+    "creative-studio",
+    "portfolio-site",
+    "i18n",
+    "three-js",
+    "gsap",
+    "accessibility",
+    "react",
+    "typescript",
+    "playwright",
+    "prototype",
+    "portfolio"
+  ],
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4322",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4323",
+    "check": "astro check",
+    "test": "node tests/collection-validation.mjs && node tests/sitemap.mjs && node tests/site.mjs && node tests/lifecycle.mjs",
+    "lint": "eslint src --ext .ts,.tsx"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.9",
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.4.14",
+    "gsap": "3.15.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "eslint": "10.16.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
+  }
+}

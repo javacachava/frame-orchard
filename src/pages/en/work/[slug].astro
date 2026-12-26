@@ -1,0 +1,10 @@
+---
+import Study from '../../../components/Study.astro';
+import { getStudies } from '../../../lib/studies';
+export async function getStaticPaths() {
+  const studies = await getStudies('en');
+  return studies.map(entry => ({ params: { slug: entry.data.projectSlug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<Study locale="en" entry={entry} />

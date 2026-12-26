@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Locale } from '../lib/studies';
+interface Props { locale: Locale }
+const { locale } = Astro.props; const en = locale === 'en';
+---
+<Base locale={locale} path="/contact/" title={en ? 'Contact' : 'Contacto'} description={en ? 'A local contact form simulation; no messages are sent or stored.' : 'Simulación local de contacto; no se envían ni almacenan mensajes.'}>
+  <section class="page-top"><span class="eyebrow">{en ? 'CONTACT / DEMONSTRATION' : 'CONTACTO / DEMOSTRACIÓN'}</span><h1>{en ? 'Let’s make space' : 'Hagamos espacio'}<br /><em>{en ? 'for an idea.' : 'para una idea.'}</em></h1><p>{en ? 'This interface simulates an inquiry: it does not send or store information.' : 'Esta interfaz simula una consulta: no envía ni almacena información.'}</p></section>
+  <section class="section"><noscript><p>{en ? 'Enable JavaScript to try the simulated form. No data will be sent.' : 'Activa JavaScript para probar el formulario simulado. No se enviarán datos.'}</p></noscript><form class="contact-form" id="contact-form"><label for="name">{en ? 'Name' : 'Nombre'}</label><input id="name" name="name" required maxlength="100" /><label for="email">{en ? 'Example email' : 'Correo de ejemplo'}</label><input id="email" name="email" type="email" required maxlength="150" /><label for="idea">{en ? 'What do you have in mind?' : '¿Qué tienes en mente?'}</label><textarea id="idea" name="idea" required maxlength="2000" rows="6"></textarea><button class="button" type="submit" disabled>{en ? 'Simulate inquiry' : 'Simular consulta'}</button><p id="form-status" role="status"></p></form></section>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const status = document.querySelector<HTMLElement>('#form-status');
+  if (form && button && status) {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      status.textContent = document.documentElement.lang === 'en' ? 'Demonstration complete: no message was sent or stored.' : 'Demostración completada: no se ha enviado ni guardado ningún mensaje.';
+    });
+    button.disabled = false;
+  }
+</script>

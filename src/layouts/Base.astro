@@ -1,0 +1,37 @@
+---
+import '../styles/visual-system.css';
+import NavLinks from '../components/NavLinks.astro';
+import { rootFor, type Locale } from '../lib/studies';
+interface Props { locale: Locale; path: string; title: string; description: string }
+const { locale, path, title, description } = Astro.props;
+const en = locale === 'en';
+const root = rootFor(locale);
+---
+<!doctype html>
+<html lang={locale}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>{title} — Frame Orchard</title>
+  <link rel="icon" href={`${import.meta.env.BASE_URL}logo.svg`} type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip" href="#main">{en ? 'Skip to content' : 'Saltar al contenido'}</a>
+  <div class="review-bar" role="region" aria-label={en ? 'Local review notice' : 'Aviso de revisión local'}>
+    <span>{en ? 'LOCAL REVIEW · CONCEPT STUDIO AND PROJECTS' : 'REVISIÓN LOCAL · ESTUDIO Y PROYECTOS CONCEPTUALES'}</span>
+    {import.meta.env.DEV && <a href={`https://oliverascencio.com${root}/work/frame-orchard/`}>{en ? 'Portfolio case' : 'Caso en el portafolio'}</a>}
+  </div>
+  <header class="header">
+    <a class="brand" href={`${root}/`}><img src="/logo.svg" alt="" width="42" height="42" /><span>Frame Orchard</span></a>
+    <nav class="desktop-nav" aria-label={en ? 'Main navigation' : 'Navegación principal'}><NavLinks locale={locale} path={path} /></nav>
+    <details class="mobile-menu">
+      <summary>{en ? 'Menu' : 'Menú'}<span aria-hidden="true"> <span class="menu-lines"></span></span></summary>
+      <nav aria-label={en ? 'Mobile navigation' : 'Navegación móvil'}><NavLinks locale={locale} path={path} /></nav>
+    </details>
+  </header>
+  <main id="main"><slot /></main>
+  <footer><p>{en ? 'FRAME ORCHARD / CONCEPT STUDIO' : 'FRAME ORCHARD / ESTUDIO CONCEPTUAL'}</p><a href={`${root}/contact/`}>{en ? 'Let’s talk about an idea' : 'Hablemos de una idea'}</a>{import.meta.env.DEV && <a href={`https://oliverascencio.com${root}/work/frame-orchard/`}>{en ? 'Portfolio case' : 'Caso en el portafolio'}</a>}</footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Gallery from './Gallery';
+import StudyVisual from './StudyVisual';
+import { getStudies, rootFor, type Locale } from '../lib/studies';
+interface Props { locale: Locale; entry: CollectionEntry<'studies'> }
+const {locale, entry} = Astro.props;
+const en = locale === 'en'; const root = rootFor(locale); const {data} = entry;
+const {Content} = await render(entry);
+const studies = await getStudies(locale); const next = studies[data.order % studies.length].data;
+const number = String(data.order).padStart(2, '0');
+---
+<Base locale={locale} path={`/work/${data.projectSlug}/`} title={data.title} description={data.summary}>
+  <section class="page-top project-top"><a class="textlink" href={`${root}/work/`}>{en ? 'Back to work' : 'Volver a trabajos'}</a><span class="eyebrow">{en ? 'CONCEPT STUDY' : 'ESTUDIO CONCEPTUAL'} / {number}</span><h1>{data.title}<em>.</em></h1><p>{data.summary}</p></section>
+  {data.order === 6 ? <StudyVisual order={data.order} locale={locale} client:visible /> : <section class="project-visual"><div class={`art art-${data.order}`} aria-hidden="true"><span></span><i></i><b></b></div></section>}
+  <section class="section"><div class="split"><span class="eyebrow">{data.focus}</span><div><h2>{data.heading}</h2><Content /></div></div></section>
+  <section class="case-gallery" aria-labelledby="gallery-title"><div class="case-heading"><span class="eyebrow">{en ? 'VISUAL EXPLORATION' : 'EXPLORACIÓN VISUAL'} / {number}</span><div><h2 id="gallery-title">{en ? 'Variations on an idea' : 'Variaciones de una idea'}<span>.</span></h2><p>{data.galleryDescription}</p></div></div>
+    <Gallery order={data.order} captions={data.captions} locale={locale} client:visible />
+    <div class="case-next"><a class="textlink" href={`${root}/work/${next.projectSlug}/`}>{en ? 'Next study' : 'Siguiente estudio'}: {next.title}</a></div>
+  </section>
+</Base>

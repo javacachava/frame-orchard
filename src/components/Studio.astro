@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import {rootFor, type Locale} from '../lib/studies';
+interface Props { locale: Locale }
+const { locale } = Astro.props; const en = locale === 'en'; const root = rootFor(locale);
+---
+<Base locale={locale} path="/studio/" title={en ? 'Studio' : 'Estudio'} description={en ? 'A fictional studio exploring design, technology and motion.' : 'Un estudio ficticio que explora diseño, tecnología y movimiento.'}>
+  <section class="page-top"><span class="eyebrow">{en ? 'THE STUDIO / CONCEPT' : 'EL ESTUDIO / CONCEPTO'}</span><h1>{en ? 'Open ideas.' : 'Ideas abiertas.'}<br /><em>{en ? 'New forms.' : 'Formas nuevas.'}</em></h1><p>{en ? 'Frame Orchard is a fictional studio exploring how design, technology and motion can coexist in a digital experience.' : 'Frame Orchard es un estudio ficticio para explorar cómo diseño, tecnología y movimiento pueden convivir en una experiencia digital.'}</p></section>
+  <section class="section"><div class="split"><h2>{en ? 'A process' : 'Un proceso'}<br />{en ? 'in motion.' : 'en movimiento.'}</h2><div><p>{en ? 'Observe, experiment and refine: each study begins with a visual question and develops through tests of form, interaction and composition.' : 'Observar, experimentar y refinar: cada estudio parte de una pregunta visual y se desarrolla mediante pruebas de forma, interacción y composición.'}</p><a class="textlink" href={`${root}/work/`}>{en ? 'View concept studies' : 'Ver estudios conceptuales'}</a></div></div></section>
+</Base>

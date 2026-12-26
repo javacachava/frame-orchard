@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkGrid from './WorkGrid.astro';
+import Scene from './Scene';
+import { rootFor, type Locale } from '../lib/studies';
+interface Props { locale: Locale }
+const { locale } = Astro.props; const en = locale === 'en'; const root = rootFor(locale);
+---
+<Base locale={locale} path="/" title={en ? 'Home' : 'Inicio'} description={en ? 'A conceptual studio exploring visual systems, digital experiences and creative development.' : 'Un estudio conceptual que explora sistemas visuales, experiencias digitales y desarrollo creativo.'}>
+  <section class="hero"><div><span class="eyebrow">{en ? 'CONCEPT STUDIO / 01' : 'ESTUDIO CONCEPTUAL / 01'}</span><h1>{en ? 'We make space' : 'Hacemos espacio'}<br /><em>{en ? 'for ideas.' : 'para las ideas.'}</em></h1><p>{en ? 'A conceptual studio exploring visual systems, digital experiences and creative development.' : 'Un estudio conceptual que explora sistemas visuales, experiencias digitales y desarrollo creativo.'}</p><a class="button" href={`${root}/work/`}>{en ? 'Explore work' : 'Explorar trabajos'}</a></div><Scene locale={locale} client:visible /></section>
+  <section class="section"><div class="section-head"><span>{en ? 'SELECTION / 06' : 'SELECCIÓN / 06'}</span><a href={`${root}/work/`}>{en ? 'All work' : 'Todos los trabajos'}</a></div><h2>{en ? 'Ideas that' : 'Ideas que'}<br />{en ? 'take shape.' : 'toman forma.'}</h2><WorkGrid locale={locale} /></section>
+  <section class="band"><span class="eyebrow">{en ? 'WHAT WE EXPLORE' : 'LO QUE EXPLORAMOS'}</span><h2>{en ? 'From an idea' : 'De una idea'}<br />{en ? 'to an experience.' : 'a una experiencia.'}</h2>
+    <div class="service-row"><span>01</span><h3>{en ? 'Visual direction' : 'Dirección visual'}</h3><p>{en ? 'Concepts, systems and visual languages.' : 'Conceptos, sistemas y lenguajes visuales.'}</p></div>
+    <div class="service-row"><span>02</span><h3>{en ? 'Digital experiences' : 'Experiencias digitales'}</h3><p>{en ? 'Interface, interaction and creative development.' : 'Interfaz, interacción y desarrollo creativo.'}</p></div>
+    <div class="service-row"><span>03</span><h3>{en ? 'Motion and form' : 'Movimiento y forma'}</h3><p>{en ? 'Animation and dimensional exploration.' : 'Animación y exploración dimensional.'}</p></div>
+  </section>
+</Base>
