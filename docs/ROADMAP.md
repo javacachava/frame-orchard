@@ -73,7 +73,7 @@ Solo si alguien que no trabaja con Git debe editar los estudios. Hasta entonces,
 | Si se mantiene GSAP o se sustituye por CSS | Medición y licencia | Fase 2 |
 | Variante del inglés (americana o británica) | Autoría | Antes de retirar `noindex` |
 | Si hace falta que alguien edite sin Git | Autoría | Fase 5 |
-| Licencia de reutilización del código | Autoría | Antes de promover el repositorio |
+| Licencia de reutilización del código | Autoría | Resuelto el 27 de diciembre de 2026: licencia MIT (archivo `LICENSE`) |
 
 ## Definición de terminado (todas las fases)
 

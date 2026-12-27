@@ -126,6 +126,6 @@ docs/                        Arquitectura, hoja de ruta, ADR, especificación, Q
 
 ## Licencia y créditos
 
-El código no tiene licencia de reutilización por ahora; se publica para su revisión. Space Grotesk y Geist se distribuyen con licencia SIL OFL (los textos están en `public/assets/`); Astro, React y Three.js, bajo MIT. GSAP 3.15.1 usa la licencia estándar sin cargo, cuyas condiciones se consultaron en gsap.com el 26 de diciembre de 2026 y deben revisarse antes de cualquier distribución. Las formas, la marca y el contenido son originales y no proceden de sitios de referencia. Los detalles están en [docs/licenses.md](docs/licenses.md).
+El código y los textos propios se publican bajo licencia MIT (véase [LICENSE](LICENSE)). Space Grotesk y Geist se distribuyen con licencia SIL OFL (los textos están en `public/assets/`); Astro, React y Three.js, bajo MIT. GSAP 3.15.1 usa la licencia estándar sin cargo, cuyas condiciones se consultaron en gsap.com el 26 de diciembre de 2026 y deben revisarse antes de cualquier distribución. Las formas, la marca y el contenido son originales y no proceden de sitios de referencia. Los detalles están en [docs/licenses.md](docs/licenses.md).
 
 Autoría: Oliver Ascencio · [oliverascencio.com](https://oliverascencio.com)

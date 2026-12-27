@@ -11,7 +11,7 @@
     "url": "https://github.com/javacachava/frame-orchard/issues"
   },
   "author": "Oliver Ascencio",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "keywords": [
     "astro",
     "static-site",
